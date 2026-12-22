@@ -106,8 +106,7 @@ section + section { border-top: 1px solid var(--rule); }
 .buy { margin-top: 1.2em; display: flex; align-items: center; gap: 16px; }
 .buy .button { margin-top: 0; }
 .price { font-family: "Bitter", Georgia, serif; font-weight: 700; font-size: 1.2rem; }
-.set-offer { display: grid; grid-template-columns: 420px 1fr; gap: 48px; align-items: center;
-  margin-top: 64px; padding-top: 64px; border-top: 1px solid var(--rule); }
+.set-offer { display: grid; grid-template-columns: 420px 1fr; gap: 48px; align-items: center; }
 .order-note { margin-top: 48px; font-size: 0.9rem; color: var(--ink-soft); max-width: 38em; }
 
 /* about page */
