@@ -1,0 +1,131 @@
+/* Wyrt & Wyrd: one stylesheet for every page */
+
+:root {
+  --paper: #f3efe6;
+  --paper-dark: #e8e2d4;
+  --ink: #2a2925;
+  --ink-soft: #5c584f;
+  --sage: #5f6f5c;
+  --rule: #cfc7b6;
+  --width: 1040px;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 18px; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Source Serif 4", Georgia, serif;
+  line-height: 1.6;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--sage); text-underline-offset: 3px; }
+a:hover { color: var(--ink); }
+
+h1, h2, h3, .wordmark, .plate-number, nav {
+  font-family: "Bitter", Georgia, serif;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h1 { font-size: 2.3rem; margin: 0 0 0.6em; }
+h2 { font-size: 1.6rem; margin: 0 0 0.5em; }
+h3 { font-size: 1.15rem; margin: 0 0 0.3em; }
+
+.wrap { max-width: var(--width); margin: 0 auto; padding: 0 24px; }
+
+/* header */
+
+.site-header { border-bottom: 1px solid var(--rule); }
+.site-header .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 18px;
+}
+.brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+.brand img { width: 40px; height: 40px; }
+.wordmark { font-size: 1.4rem; letter-spacing: 0.02em; }
+
+nav a {
+  color: var(--ink-soft); text-decoration: none; margin-left: 22px;
+  font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase;
+}
+nav a:first-child { margin-left: 0; }
+nav a:hover, nav a[aria-current="page"] { color: var(--ink); }
+
+/* sections */
+
+section { padding: 64px 0; }
+section + section { border-top: 1px solid var(--rule); }
+.lead { font-size: 1.15rem; color: var(--ink-soft); max-width: 36em; }
+
+.hero .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
+.hero img { width: 100%; max-width: 360px; margin-left: auto; }
+
+.button {
+  display: inline-block; margin-top: 12px; padding: 10px 20px;
+  border: 1.5px solid var(--ink); color: var(--ink); text-decoration: none;
+  font-family: "Bitter", Georgia, serif; font-weight: 700; font-size: 0.9rem;
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+.button:hover { background: var(--ink); color: var(--paper); }
+
+/* plates shown on the page */
+
+.plate {
+  background: #ddd;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.12), 0 8px 24px rgba(40,35,25,0.18);
+}
+
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 32px; }
+.card { color: var(--ink); text-decoration: none; }
+.card .plate { margin-bottom: 14px; transition: transform 0.2s; }
+.card:hover .plate { transform: translateY(-3px); }
+.plate-number { font-size: 0.8rem; color: var(--sage); letter-spacing: 0.1em; }
+.latin { font-style: italic; color: var(--ink-soft); }
+
+/* how they're made */
+
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 28px; counter-reset: step; }
+.step { border-top: 2px solid var(--ink); padding-top: 12px; }
+.step h3::before { counter-increment: step; content: counter(step) ". "; color: var(--sage); }
+.step p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+
+/* herbarium page */
+
+.entry { display: grid; grid-template-columns: 300px 1fr; gap: 48px; align-items: start; }
+.entry + .entry { margin-top: 64px; padding-top: 64px; border-top: 1px solid var(--rule); }
+.entry h2 { margin-bottom: 0.1em; }
+.entry .latin { margin: 0 0 1em; }
+.formats { font-size: 0.9rem; color: var(--ink-soft); border-left: 2px solid var(--rule); padding-left: 14px; }
+
+/* about page */
+
+.prose { max-width: 38em; }
+.prose p { margin: 0 0 1em; }
+.aside { background: var(--paper-dark); padding: 24px 28px; margin: 28px 0; }
+
+/* footer */
+
+.site-footer { background: var(--ink); color: #d8d3c8; padding: 40px 0; font-size: 0.85rem; }
+.site-footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.site-footer a { color: #fff; }
+.site-footer img { width: 32px; height: 32px; margin-bottom: 10px; filter: invert(1); opacity: 0.85; }
+.small { color: #a9a396; font-size: 0.8rem; }
+
+/* phones */
+
+@media (max-width: 760px) {
+  html { font-size: 17px; }
+  h1 { font-size: 1.8rem; }
+  section { padding: 44px 0; }
+  .hero .wrap, .entry { grid-template-columns: 1fr; gap: 28px; }
+  .hero img { margin: 0 auto; max-width: 260px; }
+  .entry img { max-width: 260px; }
+  .grid, .steps { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  nav a { margin-left: 14px; }
+}
