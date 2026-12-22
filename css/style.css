@@ -103,6 +103,13 @@ section + section { border-top: 1px solid var(--rule); }
 .entry .latin { margin: 0 0 1em; }
 .formats { font-size: 0.9rem; color: var(--ink-soft); border-left: 2px solid var(--rule); padding-left: 14px; }
 
+.buy { margin-top: 1.2em; display: flex; align-items: center; gap: 16px; }
+.buy .button { margin-top: 0; }
+.price { font-family: "Bitter", Georgia, serif; font-weight: 700; font-size: 1.2rem; }
+.set-offer { display: grid; grid-template-columns: 420px 1fr; gap: 48px; align-items: center;
+  margin-top: 64px; padding-top: 64px; border-top: 1px solid var(--rule); }
+.order-note { margin-top: 48px; font-size: 0.9rem; color: var(--ink-soft); max-width: 38em; }
+
 /* about page */
 
 .prose { max-width: 38em; }
@@ -123,7 +130,7 @@ section + section { border-top: 1px solid var(--rule); }
   html { font-size: 17px; }
   h1 { font-size: 1.8rem; }
   section { padding: 44px 0; }
-  .hero .wrap, .entry { grid-template-columns: 1fr; gap: 28px; }
+  .hero .wrap, .entry, .set-offer { grid-template-columns: 1fr; gap: 28px; }
   .hero img { margin: 0 auto; max-width: 260px; }
   .entry img { max-width: 260px; }
   .grid, .steps { grid-template-columns: repeat(2, 1fr); gap: 20px; }
